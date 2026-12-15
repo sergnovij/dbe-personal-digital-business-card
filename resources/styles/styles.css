@@ -106,7 +106,7 @@ ul{
     width: 160px;
     height: 160px;
     border-radius: 50%;
-    overflow: hidden;
+    box-sizing: border-box;
     border: 7px solid #B3D0EE;
 }
 
@@ -115,6 +115,7 @@ ul{
     height: 100%;
     object-fit: cover;
     object-position: center 3%;
+    clip-path: circle(50%);
 }
 
 #fullstack-dev{
