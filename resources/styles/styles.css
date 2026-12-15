@@ -37,28 +37,23 @@ body{
     font-family: 'Montserrat', sans-serif;
 }
 
-/* Main styles */
+ul{
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
 .container{
     min-height: 100vh;
     display: flex;
 }
 
 .c-text, .c-image {
-    flex: 1;
     display: flex;
     flex-direction: column;
-
-    /* Center horizontally */
     justify-content: center;
-
-    /* Center vertically */
     align-items: center;
-}
-
-ul{
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
+    flex: 1;
 }
 
 /* Left side */
@@ -85,16 +80,20 @@ ul{
 .skills{
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 2%;
 }
 
-.skills > * {
+.skills li {
   border: 1px solid rgba(255, 255, 255, 0.35);
   font-size: 0.7em;
   font-weight: 500;
-  padding: 10px;
-  border-radius: 40px;
+  padding: 2%;
+  border-radius: 1.2rem;
   background-color: #7b83e0;
+}
+
+.skills li:hover {
+    transform: scale(1.05);
 }
 
 /* Right side */
@@ -103,11 +102,17 @@ ul{
 }
 
 .profile-picture {
-    width: 160px;
-    height: 160px;
+    width: 100%;               /* Adapts to the available parent width. */
+    max-width: 12rem;          /* Prevents the profile picture from becoming excessively large. */
+    aspect-ratio: 1 / 1;       /* Keeps the picture square. */
     border-radius: 50%;
     box-sizing: border-box;
     border: 7px solid #B3D0EE;
+    box-shadow: 5px 5px 15px -5px rgba(0, 0, 0, 0.5);
+}
+
+.profile-picture:hover {
+    transform: scale(1.05);
 }
 
 .profile-picture img {
@@ -120,7 +125,7 @@ ul{
 
 #fullstack-dev{
     font-size: large;
-    margin: 0 0 10px 0;
+    margin: 0 0 2% 0;
 }
 
 #invitation{
@@ -129,27 +134,72 @@ ul{
     padding: 0% 18%;
 }
 
-.contact{
+.contact {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 2px;
+    gap: 0.2rem;
+    padding: 0;
+    list-style: none;
 }
 
-.contact > li > * {
-  font-weight: 600;
-  font-size: 0.7em;
-  border: 2px solid #1B7EDA;
-  padding: 8px 8px;
-  border-radius: 8px;
+.contact li {
+    flex: 1;                   /* Allows each button to grow and shrink responsively. */
+}
+
+.contact li:hover {
+    transform: scale(1.05);
+}
+
+.contact button {
+    width: 100%;
+    padding: 0.8em 1.2em;      /* The values are related to the font size of the button itself. */
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    border: 2px solid #1B7EDA;
 }
 
 #email{
     background-color: #1B7EDA;
     color: #FFFFFF;
-    box-shadow: 5px 5px 15px -5px rgba(0, 0, 0, 0.5);;
+    box-shadow: 5px 5px 15px -5px rgba(0, 0, 0, 0.5);
 }
 
 #portfolio{
     color: #1B7EDA;
+}
+
+/* Media Queries */
+@media (min-width: 960px) {
+    body{
+        font-size: 1.4rem;
+    }
+
+    #motto{
+        font-size: 0.8em;
+    }
+}
+
+@media (max-width: 599px) {
+    .c-text {
+        display: none;
+    }
+}
+
+@media (max-width: 399px) {
+    .contact button {
+        font-size: 0.7rem;
+    }
+}
+
+@media (min-width: 400px) and (max-width: 959px) {
+    .contact button {
+        font-size: 0.75rem;
+    }
+}
+
+@media (min-width: 960px) {
+    .contact button {
+        font-size: 0.85rem;
+    }
 }
